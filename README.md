@@ -99,3 +99,5 @@ Examination.
 - [Database Setup Guide](./database/README.md)
 - [Group Deployment Guide](./docs/Deployment-Guide.md)
 - [System User Manual](./docs/User-Manual.md)
+- [System Testing Report](./docs/System-Testing.md)
+- [Bug Report](./docs/Bug-Report.md)
