@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mon Éclat | Order Status</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">MÉ</div>
+
+            <div>
+                <h1>MON ÉCLAT</h1>
+                <p>CAFÉ & BOULANGERIE</p>
+            </div>
+        </div>
+
+        <button id="sound-button" class="sound-button">
+            🔊 Enable Sound
+        </button>
+    </header>
+
+    <div class="welcome">
+        <div class="eyebrow">CUSTOMER PICKUP</div>
+
+        <h2>Track your order</h2>
+
+        <p>Please wait for your order number to be called.</p>
+    </div>
+
+    <main class="board">
+
+        <section class="preparing">
+
+            <div class="section-header">
+                <span class="section-icon">👨‍🍳</span>
+
+                <h2>PREPARING</h2>
+
+                <p>Freshly made for you.</p>
+            </div>
+
+            <div id="preparing-orders"></div>
+
+        </section>
+
+        <section class="ready">
+
+            <div class="section-header">
+                <span class="section-icon">🛍️</span>
+
+                <h2>READY FOR PICKUP</h2>
+
+                <p>Please collect your order.</p>
+            </div>
+
+            <div id="ready-orders"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <div class="connection-info">
+            <p id="connection">Connecting to server...</p>
+            <p id="clock"></p>
+        </div>
+
+        <p class="thank-you">
+            Thank you for dining with Mon Éclat.
+        </p>
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
