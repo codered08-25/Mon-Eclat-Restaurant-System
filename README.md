@@ -90,3 +90,8 @@ the services.
 This project was developed as a group requirement
 for the Restaurant System Final Project and Final
 Examination.
+
+## Group Documentation
+
+- [System Architecture](./docs/System-Architecture.md)
+- [Network Topology](./docs/Network-Topology.md)
