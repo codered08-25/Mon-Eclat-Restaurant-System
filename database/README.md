@@ -65,3 +65,33 @@ Actual credentials must remain in a local .env file.
 This document describes the database setup requirements.
 Automated database initialization scripts and a complete
 database restoration procedure require further verification.
+
+## Verified Database Configuration
+
+| Setting | Value |
+|---|---|
+| Company | Mon Éclat |
+| Abbreviation | MÉ |
+| Currency | PHP |
+| Country | Philippines |
+| Price List | Standard Selling |
+
+## Required Warehouses
+
+- Goods In Transit - MÉ
+- Finished Goods - MÉ
+- Work In Progress - MÉ
+- Stores - MÉ
+
+## Initialization Script
+
+setup_custom_fields.py defines the three required
+Sales Order custom fields using the Frappe framework.
+
+The script requires an initialized ERPNext site
+and an active Frappe context.
+
+Company, warehouse, menu, and price records
+require separate configuration.
+
+Fresh installation testing remains pending.
