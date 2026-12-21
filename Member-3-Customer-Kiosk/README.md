@@ -1,6 +1,6 @@
 # Member 3 | Customer Self-Service Kiosk
 
-Ohm Sweet Ohm (formerly Mon Éclat), Restaurant Ordering and Fulfillment System.
+Restaurant Ordering and Fulfillment System.
 
 ## Recovery status
 
