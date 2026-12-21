@@ -96,3 +96,4 @@ Examination.
 - [System Architecture](./docs/System-Architecture.md)
 - [Network Topology](./docs/Network-Topology.md)
 - [Group API Dictionary](./docs/API-Dictionary.md)
+- [Database Setup Guide](./database/README.md)
