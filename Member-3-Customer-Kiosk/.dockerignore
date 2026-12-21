@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+.git
+evidence
+test
+docs
+*.log
+*.bak
+*.pem
+*.key

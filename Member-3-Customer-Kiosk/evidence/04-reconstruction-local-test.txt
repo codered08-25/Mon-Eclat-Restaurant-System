@@ -1,0 +1,21 @@
+
+> mon-eclat-kiosk@1.0.0 test
+> node --test
+
+[menu] demo 25 items
+[order] demo ME-DEMO-3BB730A7 created
+✔ demo: health, welcome, menu, cart totals, validation and duplicate protection (156.115569ms)
+[menu] live 2 items
+[order] live MOCK-SAL-ORD-001 created
+✔ live: mock Kong menu normalization and precise order contract (19.19085ms)
+[menu] upstream error 503
+[order] upstream error 502 request uncertain-order
+✔ live: failure does not silently fall back to demo or resend uncertain order (13.250669ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 471.167877

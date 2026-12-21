@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ohm Sweet Ohm | Customer Kiosk</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="kiosk-page">
+  <header class="kiosk-header">
+    <a class="back-button" id="back" href="/">← Back</a>
+    <div class="brand"><h1>Ohm Sweet Ohm</h1><p>Pizzeria &amp; Soda</p></div>
+    <div id="connection" class="connection" role="status">Connecting…</div>
+  </header>
+  <main class="kiosk-layout">
+    <nav class="kiosk-sidebar" aria-label="Menu categories">
+      <h2>Menu</h2><div id="categories"></div>
+    </nav>
+    <section class="kiosk-products">
+      <div class="menu-heading">
+        <div><p id="order-type"></p><h2 id="category-title">Choose your favorites</h2></div>
+        <button id="refresh-menu" class="secondary">Refresh menu</button>
+      </div>
+      <p id="menu-status" role="status"></p>
+      <div id="menu" aria-label="Menu items"></div>
+    </section>
+  </main>
+  <footer class="kiosk-footer">
+    <div class="order-summary"><span aria-hidden="true" class="bag">🛍️</span><div><p>Your Order · <span id="count">0</span> items</p><strong>₱<span id="total">0.00</span></strong></div></div>
+    <button id="review-button" disabled>Review Order →</button>
+  </footer>
+  <dialog id="review-overlay" class="review-panel">
+    <div class="review-heading"><h2 id="review-title">Review Your Order</h2><button id="close-review" class="secondary" aria-label="Close review">×</button></div>
+    <div id="cart"></div>
+    <div class="review-total">Total <strong>₱<span id="review-total">0.00</span></strong></div>
+    <p id="confirmation" role="status" aria-live="polite"></p>
+    <div class="review-actions">
+      <button id="continue-button" class="secondary">Continue Ordering</button>
+      <button id="submit">Place Order</button>
+      <button id="new-order" hidden>Start New Order</button>
+      <button id="resolve-order" class="secondary" hidden>I have verified with the cashier</button>
+    </div>
+  </dialog>
+  <script src="/script.js"></script>
+</body>
+</html>

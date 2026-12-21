@@ -1,0 +1,1 @@
+Browser smoke test passed: welcome, both dining options, 25 menu items, categories, cart controls, totals, review, demo confirmation, new order. No page errors.

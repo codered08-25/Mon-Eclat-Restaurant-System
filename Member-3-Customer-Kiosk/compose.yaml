@@ -1,0 +1,15 @@
+services:
+  kiosk:
+    build: .
+    image: mon-eclat-kiosk:1.0
+    container_name: mon-eclat-kiosk
+    ports:
+      - "${HOST_PORT:-3103}:3003"
+    environment:
+      PORT: 3003
+      DEMO_MODE: "${DEMO_MODE:-true}"
+      API_GATEWAY_URL: "${API_GATEWAY_URL:-http://host.docker.internal:8000/api/v1}"
+      KONG_API_KEY: "${KONG_API_KEY:-}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
