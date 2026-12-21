@@ -1,7 +1,7 @@
 # Member 1 - ERPNext and HRMS
 
 ## Project
-Ohm Sweet Ohm - Restaurant Ordering and Fulfillment System
+Restaurant Ordering and Fulfillment System
 
 ## Responsibilities
 - ERPNext and HRMS installation
