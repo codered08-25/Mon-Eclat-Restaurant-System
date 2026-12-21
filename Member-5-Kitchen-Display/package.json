@@ -1,0 +1,8 @@
+{
+  "name": "ohm-sweet-ohm-kitchen-display",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Member 5 Kitchen Display for the Mon-Eclat Restaurant System group repository",
+  "engines": {"node": ">=24"},
+  "scripts": {"start": "node --env-file-if-exists=.env server.js", "test": "node --test test/smoke.test.js"}
+}

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ohm Sweet Ohm | Kitchen View</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="kds-header">
+  <div class="brand"><div><h1>Ohm Sweet Ohm<span>.</span></h1><p>PIZZERIA &amp; SODA</p></div></div>
+  <div class="header-controls"><span id="status-banner">Kitchen Display: ON (Paid Orders Only)</span><label class="kds-switch" title="Turn Kitchen Display ON or OFF"><input type="checkbox" id="kds-toggle" aria-label="Kitchen display enabled" checked /><span class="slider"></span></label></div>
+</header>
+<main>
+<section class="hero"><div><p class="eyebrow">PIZZA + GOOD COMPANY</p><h2>Kitchen <em>view.</em></h2><p>Prepare paid orders and mark them ready for serving.</p></div></section>
+<section class="summary" aria-label="Order counts"><article class="summary-card"><h3>Received Orders</h3><strong id="count-received">—</strong><p>Waiting for preparation</p></article><article class="summary-card"><h3>Preparing Orders</h3><strong id="count-preparing">—</strong><p>Currently in the kitchen</p></article><article class="summary-card"><h3>Ready Orders</h3><strong id="count-ready">—</strong><p>Ready for serving</p></article></section>
+<section class="kong-bar" aria-label="Kong Gateway Configuration">
+  <div class="kong-heading"><h2>Gateway settings</h2><span id="kong-status-badge" class="kong-badge disconnected">Kong: Disconnected</span></div>
+  <div class="kong-fields"><div><label for="kong-url-input">Kong Gateway URL</label><input type="text" id="kong-url-input" placeholder="http://localhost:8000" /></div><div><label for="kong-path-input">Queue Path</label><input type="text" id="kong-path-input" placeholder="/api/v1/kitchen/orders" /></div><button type="button" id="kong-connect-btn">Connect Kong</button></div>
+  <small>Use this site’s URL for the configured server-side gateway, or enter an authorized Kong URL for direct access.</small><small id="kong-status-detail">Connecting to Kong Gateway...</small>
+</section>
+<section class="queue-heading"><div><p class="eyebrow">KITCHEN DISPLAY SYSTEM</p><h2>Active orders</h2></div><div><span class="refresh-label">Auto-refresh every 5 seconds</span> <button type="button" id="refresh-orders">↻ Refresh Orders</button></div></section>
+<section id="queue" class="queue-grid" aria-live="polite"></section>
+</main>
+<footer><span>OHM SWEET OHM</span><span>KITCHEN OPERATIONS</span></footer>
+<script src="app.js"></script>
+</body>
+</html>

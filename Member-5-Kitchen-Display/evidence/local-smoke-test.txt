@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> ohm-sweet-ohm-kitchen-display@1.0.0 test
+> node --test test/smoke.test.js
+
+✔ KDS serves the recovered UI and routes paid test orders and status changes (338.650417ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 574.225894

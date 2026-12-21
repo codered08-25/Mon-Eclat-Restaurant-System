@@ -1,0 +1,12 @@
+services:
+  kitchen:
+    build: .
+    image: ohm-sweet-ohm-kitchen:1.0
+    env_file:
+      - .env
+    environment:
+      PORT: "3005"
+      HOST: "0.0.0.0"
+    ports:
+      - "127.0.0.1:3005:3005"
+    restart: unless-stopped

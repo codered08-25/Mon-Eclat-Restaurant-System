@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+backup*/
+*_backup.js
+*.log

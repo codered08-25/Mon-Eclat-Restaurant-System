@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+*.db
+*.db-*
+*.sqlite*
+backup*
+*_backup.js
+evidence
+test
+.git
