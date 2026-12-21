@@ -98,3 +98,4 @@ Examination.
 - [Group API Dictionary](./docs/API-Dictionary.md)
 - [Database Setup Guide](./database/README.md)
 - [Group Deployment Guide](./docs/Deployment-Guide.md)
+- [System User Manual](./docs/User-Manual.md)
