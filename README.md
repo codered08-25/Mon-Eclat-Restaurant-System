@@ -1,12 +1,12 @@
-# Ohm Sweet Ohm
-### Pizzeria & Soda
+# Mon Éclat
+### French-Inspired Café
 
 Restaurant Ordering and Fulfillment System
 Final Project and Final Examination
 
 ## Project Overview
 
-Ohm Sweet Ohm is a restaurant ordering and fulfillment
+Mon Éclat is a restaurant ordering and fulfillment
 system designed to manage customer orders, payments,
 kitchen operations, inventory, and order status tracking.
 

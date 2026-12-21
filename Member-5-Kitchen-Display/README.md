@@ -12,7 +12,7 @@ The Kitchen Display System (KDS) shows the central kitchen queue, which is expec
 - `public/index.html`, `public/styles.css`, and `public/app.js` were recovered from the saved `ohm-sweet-ohm-kitchen.zip` dated December 19, 2026. The JavaScript matches the saved pasted source before adaptations.
 - The saved ZIP contained only frontend files. This package reconstructs a small Node.js HTTP service and Docker deployment configuration for the frontend, rather than claiming to recover the exact original production server.
 - The interface keeps the recovered red, cream, gold and green design. Status counters, manual refresh, removal of the Omega decorations and a configurable default gateway were restored or adapted using previous project instructions and screenshots. This is not guaranteed to be pixel-identical to the last laptop version.
-- The earlier Mon Éclat SQLite history/timer implementation was a separate version. It is not represented as part of the recovered final Ohm Sweet Ohm frontend; this version uses the central order system and includes no private database.
+- The earlier Mon Éclat SQLite history/timer implementation was a separate version. It is not represented as part of the recovered final Mon Éclat frontend; this version uses the central order system and includes no private database.
 - The included automated test uses simulated orders and a mock gateway. It does not establish the current live Kong or ERPNext deployment status.
 
 ## Requirements

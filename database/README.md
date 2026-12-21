@@ -1,6 +1,6 @@
 # Database Setup Guide
 
-## Ohm Sweet Ohm - Pizzeria & Soda
+## Mon Éclat - Pizzeria & Soda
 
 ## Database Technologies
 
