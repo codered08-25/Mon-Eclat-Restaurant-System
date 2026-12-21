@@ -1,0 +1,13 @@
+node_modules
+.git
+.env
+.env.*
+*.log
+*.bak
+*.backup
+*.before-*
+private/
+evidence/
+tests/
+public/images/gcash-qr.png
+public/images/maribank-qr.png

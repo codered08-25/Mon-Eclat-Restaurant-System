@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Éclat | Cashier POS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">MON ÉCLAT</div>
+        <p class="sidebar-label">CASHIER</p>
+
+        <a href="#loginSection" class="nav-item">
+            <span>👤</span> Login
+        </a>
+
+        <a href="#ordersSection" class="nav-item">
+            <span>📋</span> Orders
+        </a>
+
+        <a href="#paymentSection" class="nav-item">
+            <span>💳</span> Payment
+        </a>
+
+        <a href="#receiptSection" class="nav-item">
+            <span>🧾</span> Receipts
+        </a>
+
+        <a href="#salesSection" class="nav-item">
+            <span>📊</span> Sales
+        </a>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="header">
+
+            <div>
+                <p class="eyebrow">MON ÉCLAT</p>
+                <h1>Cashier Point of Sale</h1>
+                <p>Manage customer orders and payments</p>
+            </div>
+
+            <div id="sessionStatus" class="session-status">
+                Not logged in
+            </div>
+
+        </header>
+
+        <!-- LOGIN -->
+
+        <section class="panel" id="loginSection">
+
+            <h2>Cashier Login</h2>
+
+            <form class="login-fields"
+                  onsubmit="event.preventDefault(); login();">
+
+                <input id="username"
+                       placeholder="Username"
+                       autocomplete="username"
+                       required>
+
+                <input id="password"
+                       type="password"
+                       placeholder="Password"
+                       autocomplete="current-password"
+                       required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+        </section>
+
+        <!-- STATISTICS -->
+
+        <section class="statistics">
+
+            <div class="stat-card">
+                <p>Total Orders</p>
+                <h2 id="totalOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Orders</p>
+                <h2 id="pendingOrders">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Paid Orders</p>
+                <h2 id="paidOrders">0</h2>
+            </div>
+
+        </section>
+
+        <!-- CUSTOMER ORDERS -->
+
+        <section class="panel" id="ordersSection">
+
+            <div class="section-header">
+
+                <h2>Customer Orders</h2>
+
+                <button onclick="loadOrders()">
+                    Refresh Orders
+                </button>
+
+            </div>
+
+            <div id="orders" class="order-grid">
+                Please log in to view customer orders.
+            </div>
+
+            <div class="order-search">
+
+                <input id="orderId"
+                       placeholder="Enter Order ID">
+
+                <button onclick="getOrder()">
+                    View Order
+                </button>
+
+            </div>
+
+            <div id="orderDetails" class="order-details">
+                No order selected.
+            </div>
+
+        </section>
+
+        <!-- PAYMENT -->
+
+        <section class="panel" id="paymentSection">
+
+            <h2>Payment Details</h2>
+
+            <div class="payment-fields">
+
+                <div class="amount-display">
+
+                    <p>Total Amount</p>
+
+                    <h2>₱<span id="total">0.00</span></h2>
+
+                </div>
+
+                <h3>Select Payment Method</h3>
+
+                <div class="payment-methods">
+
+                    <button id="cashMethod"
+                            class="method-card active"
+                            onclick="selectPaymentMethod('cash')">
+
+                        <span class="method-icon">💵</span>
+                        Cash Payment
+
+                    </button>
+
+                    <button id="onlineMethod"
+                            class="method-card"
+                            onclick="selectPaymentMethod('online')">
+
+                        <span class="method-icon">📱</span>
+                        Online Payment
+
+                    </button>
+
+                </div>
+
+                <!-- CASH PAYMENT -->
+
+                <div id="cashFields" class="method-fields">
+
+                    <label for="cash">
+                        Cash Received (₱)
+                    </label>
+
+                    <input id="cash"
+                           type="number"
+                           min="0"
+                           step="0.01"
+                           placeholder="Enter cash amount"
+                           oninput="calculateChange()">
+
+                    <div class="change-display">
+
+                        <p>Customer Change</p>
+
+                        <h2>
+                            ₱<span id="change">0.00</span>
+                        </h2>
+
+                    </div>
+
+                </div>
+
+                <!-- ONLINE PAYMENT -->
+
+                <div id="onlineFields"
+                     class="method-fields"
+                     hidden>
+
+                    <h3>Select Online Payment Provider</h3>
+
+                    <div class="provider-grid">
+
+                        <!-- GCASH -->
+
+                        <button id="gcashButton"
+                                class="provider-card gcash"
+                                onclick="selectProvider('GCash')">
+
+                            <span class="provider-symbol">G</span>
+
+                            <span>GCash</span>
+
+                            <small>Scan QR to Pay</small>
+
+                        </button>
+
+                        <!-- MARIBANK -->
+
+                        <button id="maribankButton"
+                                class="provider-card maribank"
+                                onclick="selectProvider('MariBank')">
+
+                            <span class="provider-symbol">M</span>
+
+                            <span>MariBank</span>
+
+                            <small>Scan QR to Pay</small>
+
+                        </button>
+
+                    </div>
+
+                    <input id="onlineProvider" type="hidden">
+
+                    <!-- QR CODE DISPLAY -->
+
+                    <div id="qrContainer"
+                         class="qr-container"
+                         hidden>
+
+                        <h3 id="qrProvider">Scan to Pay</h3>
+
+                        <div class="qr-image-box">
+
+                            <img id="paymentQR"
+                                 class="payment-qr"
+                                 alt="Payment QR Code"
+                                 hidden>
+
+                            <p id="qrPlaceholder">
+                                QR image unavailable.
+                            </p>
+
+                        </div>
+
+                        <p id="qrInstructions">
+                            Select a provider to display its configured QR.
+                        </p>
+
+                        <div class="qr-amount">
+
+                            <p>Amount to Pay</p>
+
+                            <h2>
+                                ₱<span id="qrAmount">0.00</span>
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                    <label for="onlineAmount">
+                        Amount to Pay (₱)
+                    </label>
+
+                    <input id="onlineAmount"
+                           type="number"
+                           value="0"
+                           readonly>
+
+                    <label for="onlineReference">
+                        Transaction Reference Number
+                    </label>
+
+                    <input id="onlineReference"
+                           type="text"
+                           maxlength="100"
+                           placeholder="Enter reference number"
+                           oninput="resetVerification()">
+
+                    <div class="verification-box">
+
+                        <label class="verification-label">
+
+                            <input id="paymentVerified"
+                                   type="checkbox"
+                                   onchange="calculateChange()"
+                                   disabled>
+
+                            I checked the receiving account and confirmed the completed payment, amount and reference.
+
+                        </label>
+
+                    </div>
+
+                    <p class="online-notice">
+                        Manual verification only. This system records a confirmed payment
+                        in ERPNext. It does not verify transactions through GCash or MariBank APIs.
+                        Use simulated transactions for school testing. Do not transfer real money during the demo.
+                    </p>
+
+                </div>
+
+                <button id="payButton"
+                        onclick="pay()"
+                        disabled>
+
+                    Confirm Cash Payment
+
+                </button>
+
+                <p id="paymentMessage" role="status"></p>
+
+            </div>
+
+        </section>
+
+        <!-- RECEIPTS -->
+
+        <section class="panel" id="receiptSection">
+
+            <div class="section-header">
+
+                <h2>Customer Receipt</h2>
+
+                <div class="button-group">
+
+                    <button onclick="getReceipt()">
+                        View Receipt
+                    </button>
+
+                    <button onclick="printReceipt()">
+                        Print Receipt
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div id="receipt" class="receipt-paper">
+                No receipt selected.
+            </div>
+
+        </section>
+
+        <!-- SALES REPORT -->
+
+        <section class="panel" id="salesSection">
+
+            <div class="section-header">
+
+                <h2>Transaction History</h2>
+
+                <button onclick="getReports()">
+                    View Sales
+                </button>
+
+            </div>
+
+            <div id="sales">
+                No sales report loaded.
+            </div>
+
+            <pre id="output"></pre>
+
+        </section>
+
+        <footer>
+
+            <p>MON ÉCLAT</p>
+
+            <p>Cashier Microservice | Member 4</p>
+
+        </footer>
+
+    </main>
+
+    <script src="app.js?v=online-payment-2"></script>
+
+</body>
+</html>

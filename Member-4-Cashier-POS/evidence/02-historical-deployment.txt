@@ -1,0 +1,27 @@
+HISTORICAL DEPLOYMENT EVIDENCE (transcribed from project conversation)
+December 19, 2026
+
+The member's Docker output included:
+IMAGE                   PORTS                       NAMES
+mon-eclat-cashier:1.0   0.0.0.0:3104->3004/tcp      mon-eclat-cashier
+kong:3.9                0.0.0.0:8000->8000/tcp      mon-eclat-gateway
+
+Cashier server startup output:
+MON ECLAT CASHIER MICROSERVICE
+Member 4
+Status: Running
+Authentication: Enabled
+Port: 3004
+http://localhost:3004
+
+Health check reported by member:
+GET http://127.0.0.1:8000/api/v1/health
+{"backend":"running","erpnext":{"message":"pong"}}
+
+After copying the replacement server.js, index.html and app.js,
+the member ran node --check server.js and node --check public/app.js
+with no errors reported.
+
+These are historical excerpts, not fresh deployment verification.
+Actual credentials, transaction information, and personal identifiers
+are omitted. The reconstruction's live deployment remains unverified.
