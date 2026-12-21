@@ -1,4 +1,4 @@
-# Ohm Sweet Ohm | Kitchen Display System
+# Kitchen Display System
 
 Member 5, Restaurant System Final Project
 Repository folder: Member-5-Kitchen-Display
