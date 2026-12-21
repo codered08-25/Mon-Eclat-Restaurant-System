@@ -41,14 +41,30 @@ The backend also provides GET / for service status.
 | GET | /health | Check cashier health |
 | POST | /auth/login | Cashier authentication |
 
-Additional local routes require source code verification.
+| GET | /orders | Retrieve orders |
+| GET | /orders/:id | Retrieve order details |
+| POST | /orders/:id/payment | Process payment |
+| GET | /receipts/:id | Retrieve receipt |
+| GET | /reports/sales | Retrieve sales reports |
+
+These five routes require cashier authentication.
+Payment returns HTTP 503 when payment is disabled.
 
 ## Member 5 - Kitchen Display
 
 The central backend provides kitchen queue retrieval
 and order fulfillment status updates.
 
-Local Kitchen Display routes require verification.
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | /health | Check kitchen service health |
+| GET | /api/v1/kitchen/orders | Retrieve kitchen queue |
+| POST | /api/v1/orders/{order_no}/preparing | Start preparation |
+| POST | /api/v1/orders/{order_no}/ready | Mark order ready |
+| POST | /api/v1/orders/{order_no}/complete | Complete order |
+
+Kitchen routes forward requests to Kong.
+The server attaches the kitchen token when configured.
 
 ## Member 6 - Order Status Display
 
@@ -84,5 +100,5 @@ Actual API keys and tokens must remain confidential.
 
 Backend routes were checked against main.py.
 Kiosk and display routes were checked against server.js.
-Cashier and Kitchen local route verification is pending.
+Cashier and Kitchen routes were checked against server.js.
 Live integration testing is required separately.
